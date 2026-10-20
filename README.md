@@ -65,6 +65,24 @@ declares the same inputs with more slots and hands `execute` to the stock node, 
 references are encoded exactly as core encodes them. Every reference rides every
 sampling step, so each one added costs render time.
 
+### MiniMax H3 Continuation (Mottoes)
+Opens a MiniMax H3 render on the last frames of another, in latent space. Wire it between
+the reference node and the sampler: it takes the reference node's conditioning and AV
+latent and hands both on. There are three modes:
+
+- **latent guide**: a frame-0 keyframe of the tail, video and sound, as core's
+  **Add Guide** makes one. The last two video tokens of the overlap and all of its audio
+  are also held in the latent, so the render leaves from an exact boundary.
+- **hard AV prefix**: the whole overlap, video and audio, is written into the head of the
+  latent and held there.
+- **soft AV prefix**: the same, except the audio's last 8 steps are released gradually.
+
+The tail is either frames plus their soundtrack, encoded exactly as Add Guide encodes them,
+or the source take's own AV latent, which skips the VAE round trip. `overlap` must open on a
+token, `17k + 5` frames (5, 22, 39, ...). The AV prefixes also need the audio to end on a
+whole step, which means 39, 90 or 141 frames. A clip rendered to a frozen soundtrack keeps
+its sound, and only the picture is carried.
+
 ## Commands
 
 Two frontend-only extras, no node involved. Both appear in the command palette
@@ -103,8 +121,9 @@ python -m pytest tests/        # or: python -m unittest discover -s tests
 ```
 
 The Python resolution/parse logic is dependency-free and unit-tested without a
-running ComfyUI. The reference node is built from core's own node, so its tests
-skip unless ComfyUI imports: run them from the ComfyUI folder with its venv. The
+running ComfyUI. The reference node is built from core's own node, and the continuation
+node writes core's latents, so their tests skip unless ComfyUI imports: run them from the
+ComfyUI folder with its venv. The
 frontend vendors Vue (`js/lib/`) and compiles templates at runtime — no build step.
 
 ## License

@@ -17,6 +17,11 @@ this project:
       services/lora_info.py
   - MiniMax H3 Canvas
       nodes/minimax_h3.py
+  - MiniMax H3 Continuation
+      nodes/minimax_h3_continuation.py
+      Its three modes follow the context continuity of ComfyUI-MiniMaxH3-Easy
+      (https://github.com/nkxx188/ComfyUI-MiniMaxH3-Easy, MIT License,
+      Copyright (c) 2026 nkxx188). No code is copied from it.
 
 Vendored first-party code
 -------------------------

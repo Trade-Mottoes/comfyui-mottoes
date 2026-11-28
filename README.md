@@ -83,6 +83,20 @@ token, `17k + 5` frames (5, 22, 39, ...). The AV prefixes also need the audio to
 whole step, which means 39, 90 or 141 frames. A clip rendered to a frozen soundtrack keeps
 its sound, and only the picture is carried.
 
+### RefPack Join (Mottoes)
+Joins up to eight of BExplains' RefPacks into one, their entries in input order. RefPacks'
+image encoder takes one IMAGE batch, so pictures of different sizes are resized to the first.
+Encode each picture on its own and join the packs here, and each keeps its own shape. Nothing
+is re-encoded. The joined pack takes the first pack's name and model family, and packs of
+different families are refused.
+
+## Routes
+
+`GET /mottoes/refpacks` lists the RefPacks under `models/refpacks`: each pack's name, model
+family, entries and hash. `GET /mottoes/refpacks/thumb?file=&entry=&size=` returns an entry's
+stored picture as a PNG, at most `size` px (default 512) on its long edge. Both read the files
+directly, so a client can offer packs without queueing a job behind a render.
+
 ## Commands
 
 Two frontend-only extras, no node involved. Both appear in the command palette

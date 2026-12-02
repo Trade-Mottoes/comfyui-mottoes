@@ -99,7 +99,7 @@ directly, so a client can offer packs without queueing a job behind a render.
 
 ## Commands
 
-Two frontend-only extras, no node involved. Both appear in the command palette
+Frontend-only extras, no node involved. They appear in the command palette
 and under Settings → Keybindings:
 
 - **Toggle link visibility (hide / show)** — flip every link in the graph between
@@ -108,14 +108,32 @@ and under Settings → Keybindings:
   to a workflow group. Bookmarks bind to a group's stable id (renaming is fine),
   travel with the workflow, and take their own per-bookmark hotkeys assigned
   inside the panel.
+- **Canvas passthrough: toggle** and **Canvas: pan left / right / up / down** —
+  see Canvas passthrough below.
 
-Neither ships a **default hotkey**, deliberately. When two extensions declare the
+None of them ships a **default hotkey**, deliberately. When two extensions declare the
 same default combo, ComfyUI throws `Keybinding on <combo> already exists on
 <command>` on every load and drops one of them — and that error can't be cleared
 from the settings UI, because the check runs against the defaults map that
 Settings never writes to. So pick your own combos in Settings → Keybindings; one
 already claimed by another pack is fair game there (it prompts to overwrite),
 since a user keybinding sits outside the defaults map entirely.
+
+## Canvas passthrough
+
+Always on, no node:
+
+- **Hold Space to pan from anywhere.** Stock ComfyUI only starts Space-to-pan
+  while the canvas has focus. Here Space works after clicking into a node's UI
+  too, and DOM widgets let the drag through while it's held. Space still types
+  in text fields and presses a focused button.
+- **The wheel over a node's UI has one owner per gesture.** A text box that can
+  scroll keeps the whole gesture and stops at its ends. It never spills over
+  into zooming the canvas. Over a node UI with nothing to scroll, the wheel
+  goes to the canvas. Pinch and Ctrl/Cmd+wheel always go to the canvas.
+- Whether a two-finger drag on the canvas zooms or pans is ComfyUI's own
+  **Settings → LiteGraph → Canvas Navigation → Mouse Wheel Scroll**. Set it to
+  panning for a trackpad, and pinch to zoom.
 
 ## Install
 
